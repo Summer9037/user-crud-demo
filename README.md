@@ -1,17 +1,6 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191110102MACQD9K64018705
-    ProduceID: 2064206354986948_0/project_7659336412587737363-files/百望入职Day1/学习材料/W0/user-crud-demo/README.md
-    ReservedCode1: ""
-    ContentPropagator: 001191110102MACQD9K64028705
-    PropagateID: 2064206354986948#1783950016891
-    ReservedCode2: ""
----
-# user-crud-demo
+# User CRUD Demo
 
-> Spring Boot 3 + MyBatis-Plus + MySQL 8 用户 CRUD 入门 Demo
-> 出自夏至 · 2026-07-12 W0 速成
+> 一个用于练习 Spring Boot 3、MyBatis-Plus 与 MySQL 的 RESTful CRUD 示例项目。
 
 ## 技术栈
 
@@ -23,98 +12,104 @@ AIGC:
 - Lombok
 - JUnit 5
 
+## 功能
+
+- 用户的新增、查询、更新与逻辑删除
+- MyBatis-Plus 通用 CRUD 与分页配置
+- JUnit 5 服务层测试
+- 基于 YAML 的应用与数据源配置
+
 ## 快速开始
 
-### 1. 准备 MySQL
+### 1. 初始化数据库
 
 ```bash
 mysql -u root -p < sql/init.sql
 ```
 
-### 2. 改密码
+### 2. 配置本地数据库凭据
 
-修改 `src/main/resources/application.yml` 中的 `spring.datasource.password`
+本项目不会在仓库中保存数据库密码。启动前，请设置环境变量：
 
-### 3. 启动
+```powershell
+$env:DB_USERNAME = "root"       # 可选，默认值为 root
+$env:DB_PASSWORD = "你的本地MySQL密码"
+```
+
+macOS / Linux：
+
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD='你的本地MySQL密码'
+```
+
+### 3. 启动应用
 
 ```bash
 mvn spring-boot:run
 ```
 
-访问：http://localhost:8080/api/users
+服务默认运行在 `http://localhost:8080`。
 
-### 4. 接口测试
+### 4. 调用接口
 
 ```bash
-# 查全部
+# 查询全部用户
 curl http://localhost:8080/api/users
 
-# 查单个
+# 查询单个用户
 curl http://localhost:8080/api/users/1
 
-# 新增
+# 创建用户
 curl -X POST -H "Content-Type: application/json" \
-  -d '{"name":"赵六","age":26,"email":"zhaoliu@baiwang.com"}' \
+  -d '{"name":"赵六","age":26,"email":"zhaoliu@example.com"}' \
   http://localhost:8080/api/users
 
-# 修改
+# 更新用户
 curl -X PUT -H "Content-Type: application/json" \
   -d '{"name":"赵六-改","age":27}' \
   http://localhost:8080/api/users/5
 
-# 删除
+# 删除用户
 curl -X DELETE http://localhost:8080/api/users/5
 ```
 
-### 5. 跑单测
+### 5. 运行测试
 
 ```bash
 mvn test
-```
-
-## 目录结构
-
-```
-user-crud-demo/
-├── pom.xml
-├── sql/
-│   └── init.sql
-└── src/
-    ├── main/
-    │   ├── java/com/baiwang/usercrud/
-    │   │   ├── UserCrudDemoApplication.java
-    │   │   ├── controller/UserController.java
-    │   │   ├── service/UserService.java
-    │   │   ├── service/impl/UserServiceImpl.java
-    │   │   ├── mapper/UserMapper.java
-    │   │   ├── entity/User.java
-    │   │   └── config/MyBatisPlusConfig.java
-    │   └── resources/
-    │       └── application.yml
-    └── test/
-        └── java/com/baiwang/usercrud/service/
-            └── UserServiceTest.java
 ```
 
 ## API 一览
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | /api/users | 查全部用户 |
-| GET | /api/users/{id} | 查单个用户 |
+| GET | /api/users | 查询全部用户 |
+| GET | /api/users/{id} | 查询单个用户 |
 | POST | /api/users | 新增用户 |
-| PUT | /api/users/{id} | 修改用户 |
-| DELETE | /api/users/{id} | 删除用户（逻辑删除） |
+| PUT | /api/users/{id} | 更新用户 |
+| DELETE | /api/users/{id} | 逻辑删除用户 |
 
-## 学到了什么
+## 项目结构
 
-- Spring Boot 项目结构（Controller → Service → Mapper → Entity）
-- MyBatis-Plus 通用 CRUD（继承 BaseMapper + IService）
-- 逻辑删除（@TableLogic）
-- 分页插件配置
-- JUnit 5 单测写法
-- application.yml 配置
+```text
+user-crud-demo/
+├── pom.xml
+├── sql/
+│   └── init.sql
+└── src/
+    ├── main/
+    │   ├── java/
+    │   └── resources/
+    │       └── application.yml
+    └── test/
+```
 
----
+## 学习要点
 
-> 本内容由 Coze AI 生成，请遵循相关法律法规及《人工智能生成合成内容标识办法》使用与传播。
+- 分层设计：Controller → Service → Mapper → Entity
+- MyBatis-Plus 的 `BaseMapper`、`IService` 与逻辑删除
+- JUnit 5 测试
+- 使用环境变量管理本地数据库凭据
+
+> 这是一个学习演示项目，不建议直接用于生产环境。
